@@ -11,6 +11,10 @@
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.2",
+    "@doc-preview/enterprise": "^1.2.1",
+    "@doc-preview/office": "^1.2.1",
+    "@doc-preview/react": "^1.2.1",
+    "@doc-preview/themes": "^1.2.1",
     "@iconify/react": "^6.0.4",
     "@microsoft/fetch-event-source": "^2.0.1",
     "@reduxjs/toolkit": "^2.12.0",

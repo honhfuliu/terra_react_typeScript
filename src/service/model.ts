@@ -19,9 +19,12 @@ export type SaveModelParams = {
   modelType: string;
   modelCode: string;
   modelName: string;
-  temperature: number;
-  maxTokens: number;
-  contextWindow: number;
+  temperature?: number;
+  maxTokens?: number;
+  contextWindow?: number;
+  defaultEmbeddingDimension?: number;
+  dimensionConfigurable?: string;
+  supportedDimensions?: number[];
   remark?: string;
   enabled: string;
   isDefault: string; // 1 默认，0 非默认
@@ -47,6 +50,9 @@ export type ModelRow = {
   temperature: number;
   maxTokens: number;
   contextWindow: number;
+  defaultEmbeddingDimension?: number;
+  dimensionConfigurable?: string;
+  supportedDimensions?: number[] | null;
   enabled: string; // 1 启用，0 停用
   remark: string | null;
   isDefault: string; // 1 默认，0 非默认
@@ -115,6 +121,27 @@ export const getModelOptions = async (modelType?: string | true) => {
     return await request.get<ModelOption[]>('/ai/model/options', {
       params: modelType !== undefined ? { modelType } : undefined,
     });
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+};
+
+// 向量模型下拉选项（供知识库 Embedding 模型选择使用）
+export type VectorModelOption = {
+  id: number;
+  modelName: string;
+  providerName: string;
+  // 默认 Embedding 维度
+  defaultEmbeddingDimension?: number;
+  // 支持的 Embedding 维度
+  supportedDimensions?: number[] | null;
+};
+
+// 获取可用向量模型列表（含供应商名称）
+export const getVectorModelOptions = async () => {
+  try {
+    return await request.get<VectorModelOption[]>('/ai/model/vector/options');
   } catch (e) {
     console.error(e);
     throw e;

@@ -48,6 +48,9 @@ interface ModelFormValues {
   temperature?: number;
   maxTokens?: number;
   contextWindow?: number;
+  defaultEmbeddingDimension?: number;
+  dimensionConfigurable?: string;
+  supportedDimensions?: Array<number | string>;
   remark?: string;
   enabled: string;
   isDefault: string;
@@ -78,6 +81,10 @@ const ModelConfigs: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [modelForm] = Form.useForm<ModelFormValues>();
+  const modelType = Form.useWatch('modelType', modelForm);
+  const dimensionConfigurable = Form.useWatch('dimensionConfigurable', modelForm);
+  const isEmbeddingModel = modelType === 'EMBEDDING';
+  const canConfigureDimensions = dimensionConfigurable === COMMON_STATUS.ENABLED;
 
   // 提供商下拉选项（来自 /ai/provider/options）
   const [providerOptions, setProviderOptions] = useState<ProviderOption[]>([]);
@@ -148,6 +155,9 @@ const ModelConfigs: React.FC = () => {
       temperature: record.temperature,
       maxTokens: record.maxTokens,
       contextWindow: record.contextWindow,
+      defaultEmbeddingDimension: record.defaultEmbeddingDimension,
+      dimensionConfigurable: record.dimensionConfigurable,
+      supportedDimensions: record.supportedDimensions ?? undefined,
       remark: record.remark ?? undefined,
       enabled: record.enabled,
       isDefault: record.isDefault,
@@ -171,15 +181,25 @@ const ModelConfigs: React.FC = () => {
       return;
     }
     try {
+      const isEmbedding = values.modelType === 'EMBEDDING';
+      const supportedDimensions = values.supportedDimensions
+        ?.map((item) => Number(item))
+        .filter((item) => Number.isInteger(item) && item > 0);
       await saveModel({
         id: editingId,
         providerId: values.providerId as number,
         modelType: values.modelType,
         modelCode: values.modelCode,
         modelName: values.modelName,
-        temperature: values.temperature ?? 0,
-        maxTokens: values.maxTokens ?? 0,
-        contextWindow: values.contextWindow ?? 0,
+        temperature: isEmbedding ? undefined : values.temperature ?? 0,
+        maxTokens: isEmbedding ? undefined : values.maxTokens ?? 0,
+        contextWindow: isEmbedding ? undefined : values.contextWindow ?? 0,
+        defaultEmbeddingDimension: isEmbedding ? values.defaultEmbeddingDimension : undefined,
+        dimensionConfigurable: isEmbedding ? values.dimensionConfigurable : undefined,
+        supportedDimensions:
+          isEmbedding && values.dimensionConfigurable === COMMON_STATUS.ENABLED
+            ? supportedDimensions
+            : undefined,
         remark: values.remark,
         enabled: values.enabled,
         isDefault: values.isDefault,
@@ -251,28 +271,62 @@ const ModelConfigs: React.FC = () => {
       },
     },
     {
+      title: '向量维度',
+      key: 'embeddingDimension',
+      width: 220,
+      render: (_, record) => {
+        if (record.modelType !== 'EMBEDDING') {
+          return <span className={styles.paramSub}>—</span>;
+        }
+        const configurable = record.dimensionConfigurable === COMMON_STATUS.ENABLED;
+        return (
+          <div className={styles.paramCell}>
+            <span className={styles.paramMain}>
+              默认{' '}
+              {record.defaultEmbeddingDimension != null
+                ? `${formatNumber(record.defaultEmbeddingDimension)} 维`
+                : '—'}
+            </span>
+            <span className={styles.paramSub}>
+              {configurable && record.supportedDimensions?.length
+                ? `支持 ${record.supportedDimensions.join(' / ')}`
+                : '维度不可配置'}
+            </span>
+          </div>
+        );
+      },
+    },
+    {
       title: '参数配置',
       dataIndex: 'temperature',
       key: 'temperature',
       width: 240,
-      render: (temperature: number, record) => (
-        <div className={styles.paramCell}>
-          <span className={styles.paramMain}>温度 {temperature}</span>
-          <span className={styles.paramSub}>
-            最大输出{' '}
-            {record.maxTokens !== null ? `${formatNumber(record.maxTokens)} tokens` : '不适用'}
-          </span>
-        </div>
-      ),
+      render: (temperature: number, record) => {
+        if (record.modelType === 'EMBEDDING') {
+          return <span className={styles.paramSub}>不适用</span>;
+        }
+        return (
+          <div className={styles.paramCell}>
+            <span className={styles.paramMain}>温度 {temperature}</span>
+            <span className={styles.paramSub}>
+              最大输出{' '}
+              {record.maxTokens !== null ? `${formatNumber(record.maxTokens)} tokens` : '不适用'}
+            </span>
+          </div>
+        );
+      },
     },
     {
       title: '上下文窗口',
       dataIndex: 'contextWindow',
       key: 'contextWindow',
       width: 180,
-      render: (contextWindow: number) => (
-        <span className={styles.contextWindow}>{formatNumber(contextWindow)} tokens</span>
-      ),
+      render: (contextWindow: number, record) =>
+        record.modelType === 'EMBEDDING' ? (
+          <span className={styles.paramSub}>不适用</span>
+        ) : (
+          <span className={styles.contextWindow}>{formatNumber(contextWindow)} tokens</span>
+        ),
     },
     {
       title: '状态',
@@ -406,7 +460,7 @@ const ModelConfigs: React.FC = () => {
             dataSource={models}
             rowKey="id"
             loading={loading}
-            scroll={{ x: 1480 }}
+            scroll={{ x: 1700 }}
             pagination={{
               current: currentPage,
               pageSize: PAGINATION.DEFAULT_PAGE_SIZE,
@@ -442,6 +496,7 @@ const ModelConfigs: React.FC = () => {
             initialValues={{
               enabled: COMMON_STATUS.ENABLED,
               isDefault: COMMON_STATUS.DISABLED,
+              dimensionConfigurable: COMMON_STATUS.DISABLED,
             }}
           >
             <Row gutter={[16, 0]}>
@@ -494,21 +549,81 @@ const ModelConfigs: React.FC = () => {
                   <Input placeholder="例如：GPT-4o Mini" />
                 </Form.Item>
               </Col>
-              <Col xs={24} md={8}>
-                <Form.Item<ModelFormValues> label="默认温度" name="temperature">
-                  <InputNumber min={0} max={2} step={0.1} style={{ width: '100%' }} />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={8}>
-                <Form.Item<ModelFormValues> label="最大输出 Token" name="maxTokens">
-                  <InputNumber min={0} style={{ width: '100%' }} />
-                </Form.Item>
-              </Col>
-              <Col xs={24} md={8}>
-                <Form.Item<ModelFormValues> label="上下文窗口" name="contextWindow">
-                  <InputNumber min={0} style={{ width: '100%' }} />
-                </Form.Item>
-              </Col>
+              {isEmbeddingModel ? (
+                <>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues>
+                      label="默认 Embedding 维度"
+                      name="defaultEmbeddingDimension"
+                    >
+                      <InputNumber
+                        min={1}
+                        precision={0}
+                        placeholder="例如：768"
+                        style={{ width: '100%' }}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues>
+                      label="是否可配置维度"
+                      name="dimensionConfigurable"
+                    >
+                      <Select
+                        placeholder="请选择"
+                        options={[
+                          { label: '否', value: COMMON_STATUS.DISABLED },
+                          { label: '是', value: COMMON_STATUS.ENABLED },
+                        ]}
+                        onChange={(value) => {
+                          if (value !== COMMON_STATUS.ENABLED) {
+                            modelForm.setFieldValue('supportedDimensions', undefined);
+                          }
+                        }}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues>
+                      label="支持的 Embedding 维度"
+                      name="supportedDimensions"
+                    >
+                      <Select
+                        mode="tags"
+                        disabled={!canConfigureDimensions}
+                        placeholder={
+                          canConfigureDimensions ? '例如：768、1024' : '请先开启可配置维度'
+                        }
+                        tokenSeparators={[',', '，', ' ']}
+                        popupMatchSelectWidth={false}
+                        maxTagCount="responsive"
+                        options={[768, 1024, 1536, 2048, 3072, 4096].map((value) => ({
+                          label: value,
+                          value,
+                        }))}
+                      />
+                    </Form.Item>
+                  </Col>
+                </>
+              ) : (
+                <>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues> label="默认温度" name="temperature">
+                      <InputNumber min={0} max={2} step={0.1} style={{ width: '100%' }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues> label="最大输出 Token" name="maxTokens">
+                      <InputNumber min={0} style={{ width: '100%' }} />
+                    </Form.Item>
+                  </Col>
+                  <Col xs={24} md={8}>
+                    <Form.Item<ModelFormValues> label="上下文窗口" name="contextWindow">
+                      <InputNumber min={0} style={{ width: '100%' }} />
+                    </Form.Item>
+                  </Col>
+                </>
+              )}
               <Col span={24}>
                 <Form.Item<ModelFormValues> label="备注" name="remark">
                   <Input.TextArea rows={4} placeholder="描述该模型的使用场景" />

@@ -227,7 +227,7 @@ const TagsView: React.FC = () => {
     // 获取当前匹配链中最后一个有效页面路由
     const currentMatch = [...matches].reverse().find((match) => {
       const handle = match.handle;
-      return handle?.title && !handle.hidden;
+      return handle?.title;
     });
 
     if (!currentMatch) return;

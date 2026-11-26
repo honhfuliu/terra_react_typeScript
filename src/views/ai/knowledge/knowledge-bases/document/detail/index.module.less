@@ -1,0 +1,695 @@
+// 文档详情页样式
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ===== 面包屑 =====
+.breadcrumb {
+  font-size: 13px;
+}
+
+.breadcrumbLink {
+  color: var(--text-color-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+// ===== 文档头部卡片 =====
+.docHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.docHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.docFileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(255, 77, 79, 0.1);
+  color: #ff4d4f;
+}
+
+.docInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.docTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.docTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.docSubtitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+.docHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+// 解析状态标签（头部）
+.parseStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.parseStatusDone {
+  background: rgba(82, 196, 26, 0.12);
+  color: #52c41a;
+}
+
+// ===== 统计卡片 =====
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.statValueRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-color);
+}
+
+.statIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+}
+
+.embedMeta {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// 向量化状态
+.embeddingStatus {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  background: rgba(82, 196, 26, 0.12);
+  color: #52c41a;
+}
+
+// ===== 处理任务 =====
+.taskPanel {
+  padding: 16px 20px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.taskPanelTitle {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.taskList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.taskItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.taskItemFailed {
+  border-color: #ffccc7;
+  background: rgba(255, 77, 79, 0.03);
+}
+
+.taskItemHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.taskType {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.taskRetry {
+  font-size: 12px;
+  color: #fa8c16;
+}
+
+.taskTime {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+.taskError {
+  font-size: 12px;
+}
+
+// ===== Tab 面板 =====
+.tabPanel {
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+  overflow: hidden;
+
+  :global(.ant-tabs-nav) {
+    margin-bottom: 0;
+    padding: 0 20px;
+  }
+
+  :global(.ant-tabs-nav-list) {
+    gap: 4px;
+  }
+
+  :global(.ant-tabs-tab) {
+    padding: 14px 0 !important;
+  }
+
+  :global(.ant-tabs-content-holder) {
+    border-top: 1px solid var(--border-color);
+  }
+
+  :global(.ant-tabs-content) {
+    padding: 20px;
+  }
+}
+
+.tabPaneTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// ===== 原始文件预览 =====
+.previewToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.previewActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.previewPageInfo {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.previewCard {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+  background: #f5f6f8;
+  border-radius: 8px;
+  min-height: 480px;
+}
+
+.pdfMockPage {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  padding: 48px 40px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #1f2937;
+  position: relative;
+}
+
+.pdfMockTag {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9ca3af;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.pdfMockTitle {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #111827;
+  margin-bottom: 20px;
+}
+
+.pdfMockDivider {
+  width: 48px;
+  height: 3px;
+  background: #111827;
+  margin-bottom: 28px;
+}
+
+.pdfMockBody {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.pdfMockBody h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  margin: 20px 0 8px;
+}
+
+.pdfMockOl {
+  padding-left: 16px;
+  margin: 0;
+
+  li {
+    margin: 4px 0;
+    font-size: 13px;
+  }
+}
+
+.pdfMockFooter {
+  position: absolute;
+  bottom: 24px;
+  right: 32px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+// ===== 解析内容 =====
+.parseMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.parseMetaRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.parseContent {
+  padding: 24px 28px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+// Markdown 内容样式
+.markdownBody {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-color);
+  word-break: break-word;
+
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--text-color);
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 20px;
+    color: var(--text-color-secondary);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+    color: var(--text-color);
+  }
+
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+    color: var(--text-color);
+  }
+
+  p {
+    margin: 0 0 14px;
+    color: var(--text-color);
+  }
+
+  ul {
+    padding-left: 20px;
+    margin: 8px 0 14px;
+  }
+
+  li {
+    margin: 4px 0;
+  }
+
+  code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(22, 119, 255, 0.08);
+    color: #1677ff;
+    font-size: 13px;
+  }
+}
+
+// ===== Chunk 列表 =====
+.chunkPane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chunkToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chunkIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chunkIntroTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.chunkIntroDesc {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+.chunkSearch {
+  width: 260px;
+}
+
+.chunkTable {
+  :global(.ant-table) {
+    font-size: 14px;
+  }
+
+  :global(.ant-table-thead > tr > th) {
+    background: #f7f9fa;
+    font-weight: 600;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  :global(.ant-table-tbody > tr > td) {
+    padding: 12px 16px;
+  }
+
+  :global(.ant-pagination) {
+    margin: 16px 0 0;
+  }
+}
+
+.chunkId {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(22, 119, 255, 0.08);
+  color: #1677ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// Chunk 内容：折叠态限制行数并保留换行，展开态显示完整文本
+.chunkContentWrap {
+  min-width: 0;
+}
+
+.chunkContentCollapsed,
+.chunkContentFull {
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chunkContentCollapsed {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chunkContentFull {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+// ===== 底部 =====
+.bottomNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-color-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+.bottomHint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// ===== 加载与空状态 =====
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+// 解析文档尚未生成等错误提示
+.parseError {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 20px;
+}
+
+// ===== 暗色主题 =====
+:global([data-theme='dark']) {
+  .pdfMockPage {
+    background: #1f2937;
+    color: #f3f4f6;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .pdfMockTitle {
+    color: #f9fafb;
+  }
+
+  .pdfMockTag {
+    color: #9ca3af;
+  }
+
+  .pdfMockBody {
+    color: #d1d5db;
+  }
+
+  .pdfMockDivider {
+    background: #f9fafb;
+  }
+
+  .previewCard {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .chunkTable {
+    :global(.ant-table-thead > tr > th) {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+
+  .taskItemFailed {
+    border-color: #5c2b2b;
+  }
+}
+
+// ===== 响应式 =====
+@media (max-width: 767px) {
+  .layout {
+    gap: 12px;
+  }
+
+  .statRow {
+    grid-template-columns: 1fr;
+  }
+
+  .taskList {
+    grid-template-columns: 1fr;
+  }
+
+  .docHeader {
+    padding: 14px;
+  }
+
+  .docHeaderLeft {
+    width: 100%;
+  }
+
+  .tabPanel {
+    :global(.ant-tabs-nav) {
+      padding: 0 14px;
+    }
+
+    :global(.ant-tabs-content) {
+      padding: 14px;
+    }
+  }
+
+  .previewCard {
+    padding: 16px;
+  }
+
+  .bottomNav {
+    padding: 14px;
+  }
+
+  .chunkSearch {
+    width: 100%;
+  }
+}

@@ -6,6 +6,15 @@ import AppProvider from '@/AppProvider.tsx';
 import { initPermission } from '@/permission';
 import { isLogin } from '@/utils/auth.ts';
 
+// DocPreview 基础渲染器
+import { registerBuiltinPreviewRenderers } from '@doc-preview/core';
+
+// Office 扩展渲染器
+import { registerOfficePreviewRenderers } from '@doc-preview/office';
+
+// 全局注册一次
+registerBuiltinPreviewRenderers();
+registerOfficePreviewRenderers();
 async function bootstrap() {
   const token = isLogin();
 

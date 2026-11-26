@@ -1,0 +1,693 @@
+// AI 知识库页面样式（列表 + 详情，支持亮色 / 暗色主题切换）
+// 布局：顶部统计卡片 + 知识库列表面板 / 详情页（统计 + 信息 + 文档管理）
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ===== 统计卡片 =====
+.statCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: 16px 18px;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.statTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.statIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.statIconBlue {
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+}
+
+.statIconGreen {
+  background: rgba(82, 196, 26, 0.12);
+  color: #52c41a;
+}
+
+.statIconPurple {
+  background: rgba(114, 46, 209, 0.1);
+  color: #722ed1;
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-color);
+}
+
+.statFoot {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// 详情页统计值
+.detailValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-color);
+
+  :global(svg) {
+    color: var(--text-color-secondary);
+  }
+}
+
+.detailValueText {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+// ===== 面板 =====
+.panel {
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.panelTitleWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(22, 119, 255, 0.08);
+  color: #1677ff;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.panelTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.panelSubtitle {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+// 右上角数量标签
+.countPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 1px solid rgba(22, 119, 255, 0.25);
+  border-radius: 6px;
+  background: rgba(22, 119, 255, 0.08);
+  color: #1677ff;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+// ===== 工具栏 =====
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 20px 16px;
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.searchInput {
+  width: 260px;
+  max-width: 100%;
+}
+
+.statusSelect {
+  width: 130px;
+}
+
+.sortHint,
+.docCount {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+// ===== 表格 =====
+.tableWrap {
+  padding: 0 20px 20px;
+
+  :global(.ant-table) {
+    font-size: 14px;
+  }
+
+  :global(.ant-table-thead > tr > th) {
+    background: #f7f9fa;
+    font-weight: 600;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  :global(.ant-table-tbody > tr > td) {
+    padding: 12px 16px;
+  }
+
+  :global(.ant-pagination) {
+    margin: 16px 0 0;
+  }
+}
+
+// 知识库名称单元格：图标 + 名称 + 描述
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nameIcon,
+.fileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(22, 119, 255, 0.08);
+  color: #1677ff;
+}
+
+.nameText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nameTitle {
+  font-weight: 600;
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nameDesc {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Embedding 模型单元格
+.embedCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.embedName {
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.embedMeta {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+  white-space: nowrap;
+}
+
+// 状态标签
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.statusEnabled {
+  background: rgba(82, 196, 26, 0.12);
+  color: #52c41a;
+}
+
+.statusDisabled {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-color-secondary);
+}
+
+// 文档解析状态
+.docReady {
+  background: rgba(82, 196, 26, 0.12);
+  color: #52c41a;
+}
+
+.docParsing {
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+}
+
+.docFailed {
+  background: rgba(255, 77, 79, 0.12);
+  color: #ff4d4f;
+}
+
+// 创建时间单元格
+.timeCell {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.55;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+// 操作列
+.actionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 12px;
+
+  :global(.ant-btn-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: auto;
+    padding: 0;
+  }
+}
+
+// ===== 详情页 =====
+.breadcrumb {
+  font-size: 13px;
+}
+
+.breadcrumbLink {
+  color: var(--text-color-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+.emptyState {
+  padding: 64px 20px;
+}
+
+.detailHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.detailIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.heroIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+}
+
+.detailTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+.detailDesc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+// 知识库信息
+.infoBody {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.infoWide {
+  grid-column: 1 / -1;
+}
+
+.infoLabel {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+}
+
+.infoValue {
+  font-size: 14px;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+// 文档管理
+.docBody {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--border-color);
+
+  :global(.ant-table) {
+    font-size: 14px;
+  }
+
+  :global(.ant-table-thead > tr > th) {
+    background: #f7f9fa;
+    font-weight: 600;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  :global(.ant-table-tbody > tr > td) {
+    padding: 12px 16px;
+  }
+
+  :global(.ant-pagination) {
+    margin: 16px 0 0;
+  }
+}
+
+.docAlert {
+  margin: 16px 0 14px;
+}
+
+.updateTime {
+  font-size: 13px;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.docFooterMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// ===== 新建 / 编辑弹窗 =====
+.modalBody {
+  max-height: 68vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+
+  :global(.ant-form-item) {
+    margin-bottom: 16px;
+  }
+}
+
+.formSection {
+  padding-bottom: 8px;
+
+  & + & {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sectionNo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(22, 119, 255, 0.1);
+  color: #1677ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.sectionDesc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// 只读信息块（模型提供商 / 向量维度）
+.readonlyBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--search-bg);
+}
+
+.readonlyLabel {
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+.readonlyValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.formAlert {
+  margin: 12px 0 4px;
+}
+
+.fieldHint {
+  margin: -6px 0 8px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.statusTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.statusHint {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-color-secondary);
+}
+
+// ===== 暗色主题 =====
+:global([data-theme='dark']) {
+  .tableWrap,
+  .docBody {
+    :global(.ant-table-thead > tr > th) {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+
+  .statusDisabled {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .countPill {
+    border-color: rgba(22, 119, 255, 0.45);
+    background: rgba(22, 119, 255, 0.18);
+  }
+
+  .statIconBlue,
+  .nameIcon,
+  .fileIcon,
+  .panelIcon,
+  .heroIcon,
+  .sectionNo {
+    background: rgba(22, 119, 255, 0.18);
+  }
+
+  .statIconGreen {
+    background: rgba(82, 196, 26, 0.2);
+  }
+
+  .statIconPurple {
+    background: rgba(114, 46, 209, 0.24);
+  }
+}
+
+// ===== 响应式 =====
+@media (max-width: 767px) {
+  .layout {
+    gap: 12px;
+  }
+
+  .panel {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .panelHeader {
+    padding: 14px;
+  }
+
+  .toolbar,
+  .tableWrap,
+  .docBody {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .infoBody {
+    padding: 14px;
+  }
+
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .headerRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .toolbarLeft {
+    width: 100%;
+  }
+
+  .searchInput,
+  .statusSelect {
+    width: 100%;
+  }
+
+  .sortHint {
+    display: none;
+  }
+}
