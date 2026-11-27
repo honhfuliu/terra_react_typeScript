@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   Alert,
   App,
@@ -31,6 +32,9 @@ import styles from '../index.module.less';
 import { useDict } from '@/hooks/useDict.ts';
 import DictTag from '@/components/DictTag';
 import FileUpload from '@/components/FileUpload';
+import { AppDispatch, RootState } from '@/store';
+import { delView } from '@/store/modules/tagView';
+import { usePageKeepAlive } from '@/keepalive/KeepAliveContext';
 
 // 文档解析 / 向量化状态样式（PENDING 待处理 / PROCESSING 处理中 / RETRYING 重试中 / SUCCESS 成功 / FAILED 失败）
 const DOC_STATUS_CLASS_MAP: Record<string, string> = {
@@ -47,6 +51,10 @@ const KnowledgeBasesDetail: React.FC = () => {
   const statusOptions = useDict(DICT_TYPE.SYS_STATUS); // 状态
   const { message } = App.useApp();
   const navigate = useNavigate();
+  const location = useLocation();
+  const dispatch = useDispatch<AppDispatch>();
+  const visitedViews = useSelector((state: RootState) => state.tagViews.visitedViews);
+  const { aliveRef } = usePageKeepAlive();
   const params = useParams();
 
   // 编辑弹窗
@@ -139,6 +147,14 @@ const KnowledgeBasesDetail: React.FC = () => {
     setDocPage(PAGINATION.DEFAULT_PAGE_NUM);
   };
 
+  // 文档重置：清空筛选并强制刷新列表
+  const handleDocReset = () => {
+    setDocKeywordInput('');
+    setDocKeyword('');
+    setDocPage(PAGINATION.DEFAULT_PAGE_NUM);
+    setDocRefreshVersion((version) => version + 1);
+  };
+
   // 删除文档
   const handleDeleteDoc = async (record: KnowledgeDocumentRow) => {
     try {
@@ -158,7 +174,16 @@ const KnowledgeBasesDetail: React.FC = () => {
     navigate(`${KNOWLEDGE_DOCUMENT_DETAIL_PATH}/${record.id}`);
   };
 
-  const backToList = () => navigate(KNOWLEDGE_BASE_LIST_PATH);
+  // 关闭当前知识库详情标签（含缓存）后返回列表
+  const backToList = async () => {
+    const currentPath = location.pathname;
+    const currentView = visitedViews.find((view) => view.path === currentPath);
+    if (currentView?.keepAlive) {
+      await aliveRef.current?.destroy(currentPath);
+    }
+    dispatch(delView(currentPath));
+    navigate(KNOWLEDGE_BASE_LIST_PATH);
+  };
 
   // 文档列配置
   const docColumns: TableColumnsType<KnowledgeDocumentRow> = [
@@ -240,7 +265,7 @@ const KnowledgeBasesDetail: React.FC = () => {
     {
       title: '操作',
       key: 'action',
-      width: 200,
+      width: 150,
       align: 'center',
       fixed: 'right',
       render: (_, record) => (
@@ -253,14 +278,7 @@ const KnowledgeBasesDetail: React.FC = () => {
           >
             详情
           </Button>
-          <Button
-            type="link"
-            size="small"
-            icon={<Icon icon="mdi:pencil-outline" size={14} />}
-            onClick={() => record}
-          >
-            编辑
-          </Button>
+
           <Popconfirm
             title="确认删除"
             description={`确定要删除「${record.fileName}」吗？`}
@@ -296,7 +314,7 @@ const KnowledgeBasesDetail: React.FC = () => {
     return (
       <div className={`${styles.panel} ${styles.emptyState}`}>
         <Empty description="知识库不存在或已被删除">
-          <Button type="primary" onClick={backToList}>
+          <Button type="primary" onClick={() => void backToList()}>
             返回知识库列表
           </Button>
         </Empty>
@@ -312,7 +330,7 @@ const KnowledgeBasesDetail: React.FC = () => {
         items={[
           {
             title: (
-              <span className={styles.breadcrumbLink} onClick={backToList}>
+              <span className={styles.breadcrumbLink} onClick={() => void backToList()}>
                 AI 知识库
               </span>
             ),
@@ -336,7 +354,7 @@ const KnowledgeBasesDetail: React.FC = () => {
           </div>
         </div>
         <Space size={12} wrap>
-          <Button icon={<Icon icon="mdi:arrow-left" size={16} />} onClick={backToList}>
+          <Button icon={<Icon icon="mdi:arrow-left" size={16} />} onClick={() => void backToList()}>
             返回列表
           </Button>
           <Button
@@ -474,6 +492,9 @@ const KnowledgeBasesDetail: React.FC = () => {
                 onClick={handleDocSearch}
               >
                 搜索
+              </Button>
+              <Button icon={<Icon icon="mdi:refresh" size={16} />} onClick={handleDocReset}>
+                重置
               </Button>
             </div>
             <span className={styles.docCount}>共 {docTotal} 份文档</span>

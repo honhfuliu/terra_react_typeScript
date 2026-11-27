@@ -9,6 +9,7 @@ import { usePageKeepAlive } from '@/keepalive/KeepAliveContext';
 import type { TableColumnsType } from 'antd';
 import Icon from '@/components/Icon';
 import {
+  deleteDocument,
   getChunkPage,
   getDocumentDetail,
   getDocumentFile,
@@ -450,10 +451,6 @@ const DocumentDetail: React.FC = () => {
     }
   };
 
-  const handleReembedding = () => {
-    message.success('已提交重新向量化');
-  };
-
   const handleDeleteDocument = () => {
     modal.confirm({
       title: '确认删除',
@@ -461,7 +458,19 @@ const DocumentDetail: React.FC = () => {
       okText: '确定',
       cancelText: '取消',
       okButtonProps: { danger: true },
-      onOk: () => message.success('删除成功'),
+      onOk: async () => {
+        try {
+          await deleteDocument(docId);
+          void message.success('删除成功');
+          // 删除成功后关闭当前标签并返回知识库详情
+          await closeCurrentView(
+            detail.knowledgeId ? `${KNOWLEDGE_BASE_DETAIL_PATH}/${detail.knowledgeId}` : undefined,
+          );
+        } catch (e) {
+          console.error('删除文档失败：', e);
+          void message.error('删除失败，请稍后重试');
+        }
+      },
     });
   };
 
@@ -470,11 +479,6 @@ const DocumentDetail: React.FC = () => {
       key: 'reparse',
       icon: <Icon icon="mdi:file-refresh-outline" size={16} />,
       label: '重新解析',
-    },
-    {
-      key: 'reembedding',
-      icon: <Icon icon="mdi:auto-fix" size={16} />,
-      label: '重新向量化',
     },
     { type: 'divider' as const },
     {
@@ -487,7 +491,6 @@ const DocumentDetail: React.FC = () => {
 
   const handleMoreAction = ({ key }: { key: string }) => {
     if (key === 'reparse') void handleReparse();
-    if (key === 'reembedding') handleReembedding();
     if (key === 'delete') handleDeleteDocument();
   };
 

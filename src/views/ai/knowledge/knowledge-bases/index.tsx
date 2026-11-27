@@ -25,6 +25,8 @@ import DictTag from '@/components/DictTag';
 
 const KnowledgeBases: React.FC = () => {
   const outlet = useOutlet();
+  // 子路由（知识库详情）激活时，父组件仍挂载，需跳过列表请求
+  const hasOutlet = !!outlet;
   const statusOptions = useDict(DICT_TYPE.SYS_STATUS); // 状态
   const { message } = App.useApp();
   const navigate = useNavigate();
@@ -52,8 +54,9 @@ const KnowledgeBases: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingRecord, setEditingRecord] = useState<KnowledgeBase | null>(null);
 
-  // 分页查询知识库列表
+  // 分页查询知识库列表（详情子路由激活时不请求）
   useEffect(() => {
+    if (hasOutlet) return;
     let mounted = true;
     const fetchList = async () => {
       setLoading(true);
@@ -72,14 +75,15 @@ const KnowledgeBases: React.FC = () => {
         if (mounted) setLoading(false);
       }
     };
-    fetchList();
+    void fetchList();
     return () => {
       mounted = false;
     };
-  }, [currentPage, keyword, refreshVersion]);
+  }, [currentPage, keyword, refreshVersion, hasOutlet]);
 
-  // 查询知识库统计
+  // 查询知识库统计（详情子路由激活时不请求）
   useEffect(() => {
+    if (hasOutlet) return;
     let mounted = true;
     const fetchStats = async () => {
       try {
@@ -89,11 +93,11 @@ const KnowledgeBases: React.FC = () => {
         console.error('获取知识库统计失败：', e);
       }
     };
-    fetchStats();
+    void fetchStats();
     return () => {
       mounted = false;
     };
-  }, [refreshVersion]);
+  }, [refreshVersion, hasOutlet]);
 
   // 打开新建弹窗
   const handleCreate = () => {
@@ -153,6 +157,8 @@ const KnowledgeBases: React.FC = () => {
     setKeywordInput('');
     setKeyword('');
     setCurrentPage(PAGINATION.DEFAULT_PAGE_NUM);
+    // 强制刷新列表和统计，即使筛选条件本来就是默认值
+    notifyKnowledgeChanged();
   };
 
   // 列表列配置
