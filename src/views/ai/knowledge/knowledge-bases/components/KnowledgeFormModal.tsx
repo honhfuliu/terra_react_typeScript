@@ -15,23 +15,40 @@ import {
   Button,
 } from 'antd';
 import { getVectorModelOptions, VectorModelOption } from '@/service/model.ts';
-import { saveKnowledge } from '@/service/knowledge.ts';
+import { saveKnowledge, KnowledgeRow } from '@/service/knowledge.ts';
+import { formatNow } from '@/utils/date';
+import { notifyKnowledgeChanged } from '@/hooks/useKnowledgeRefresh';
 import styles from '../index.module.less';
-import {
-  DEFAULT_FORM_VALUES,
-  formatNow,
-  KnowledgeBase,
-  KnowledgeFormValues,
-  notifyKnowledgeChanged,
-} from '../data';
+
+// 新建 / 编辑表单字段
+interface KnowledgeFormValues {
+  name: string;
+  description?: string;
+  remark?: string;
+  embeddingModel: number | null; // 向量模型 ID
+  embeddingDimension?: number | null; // 向量维度（由所选模型决定）
+  chunkSize: number;
+  chunkOverlap: number;
+  enabled: boolean;
+}
+
+const DEFAULT_FORM_VALUES: KnowledgeFormValues = {
+  name: '',
+  description: '',
+  remark: '',
+  embeddingModel: null,
+  chunkSize: 500,
+  chunkOverlap: 100,
+  enabled: true,
+};
 
 interface KnowledgeFormModalProps {
   open: boolean;
   // 为空表示新建，否则为编辑
-  record: KnowledgeBase | null;
+  record: KnowledgeRow | null;
   onClose: () => void;
   // 保存成功回调（携带最新表单数据）
-  onSaved: (saved: KnowledgeBase) => void;
+  onSaved: (saved: KnowledgeRow) => void;
 }
 
 const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
@@ -141,7 +158,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
       setSaving(false);
     }
 
-    const saved: KnowledgeBase = {
+    const saved: KnowledgeRow = {
       id: savedId ?? record?.id ?? 0,
       name: values.name.trim(),
       description: values.description?.trim() ?? '',
@@ -316,7 +333,13 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
                     {
                       validator: (_, value) => {
                         const chunkSize = form.getFieldValue('chunkSize') as number | undefined;
-                        if (value != null && chunkSize != null && value >= chunkSize) {
+                        if (
+                          value !== null &&
+                          value !== undefined &&
+                          chunkSize !== null &&
+                          chunkSize !== undefined &&
+                          value >= chunkSize
+                        ) {
                           return Promise.reject(new Error('Chunk Overlap 需小于 Chunk Size'));
                         }
                         return Promise.resolve();

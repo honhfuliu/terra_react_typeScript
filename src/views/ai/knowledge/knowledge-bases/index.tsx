@@ -10,20 +10,22 @@ import {
   deleteKnowledge,
   getKnowledgePage,
   getKnowledgeStats,
+  KnowledgeRow,
   KnowledgeStats,
 } from '@/service/knowledge.ts';
 import {
-  formatNumber,
   KNOWLEDGE_BASE_DETAIL_PATH,
-  KnowledgeBase,
+  VECTOR_DIMENSION,
+} from '@/constants';
+import { formatNumber } from '@/utils/format';
+import {
   notifyKnowledgeChanged,
   useKnowledgeRefreshVersion,
-  VECTOR_DIMENSION,
-} from './data';
+} from '@/hooks/useKnowledgeRefresh';
 import { useDict } from '@/hooks/useDict.ts';
 import DictTag from '@/components/DictTag';
 
-const KnowledgeBases: React.FC = () => {
+const KnowledgeRows: React.FC = () => {
   const outlet = useOutlet();
   // 子路由（知识库详情）激活时，父组件仍挂载，需跳过列表请求
   const hasOutlet = !!outlet;
@@ -34,7 +36,7 @@ const KnowledgeBases: React.FC = () => {
   const refreshVersion = useKnowledgeRefreshVersion();
 
   // 列表数据（服务端分页）
-  const [bases, setBases] = useState<KnowledgeBase[]>([]);
+  const [bases, setBases] = useState<KnowledgeRow[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   // 顶部统计（服务端汇总）
@@ -52,7 +54,7 @@ const KnowledgeBases: React.FC = () => {
 
   // 新建 / 编辑弹窗
   const [modalOpen, setModalOpen] = useState(false);
-  const [editingRecord, setEditingRecord] = useState<KnowledgeBase | null>(null);
+  const [editingRecord, setEditingRecord] = useState<KnowledgeRow | null>(null);
 
   // 分页查询知识库列表（详情子路由激活时不请求）
   useEffect(() => {
@@ -106,7 +108,7 @@ const KnowledgeBases: React.FC = () => {
   };
 
   // 打开编辑弹窗
-  const handleEdit = (record: KnowledgeBase) => {
+  const handleEdit = (record: KnowledgeRow) => {
     setEditingRecord(record);
     setModalOpen(true);
   };
@@ -126,12 +128,12 @@ const KnowledgeBases: React.FC = () => {
   };
 
   // 查看详情（静态路由，通过 query + state 传递知识库数据）
-  const handleView = (record: KnowledgeBase) => {
+  const handleView = (record: KnowledgeRow) => {
     navigate(`${KNOWLEDGE_BASE_DETAIL_PATH}/${record.id}`);
   };
 
   // 删除知识库
-  const handleDelete = async (record: KnowledgeBase) => {
+  const handleDelete = async (record: KnowledgeRow) => {
     try {
       await deleteKnowledge(record.id);
       message.success('删除成功');
@@ -162,7 +164,7 @@ const KnowledgeBases: React.FC = () => {
   };
 
   // 列表列配置
-  const columns: TableColumnsType<KnowledgeBase> = [
+  const columns: TableColumnsType<KnowledgeRow> = [
     {
       title: '知识库名称',
       dataIndex: 'name',
@@ -371,7 +373,7 @@ const KnowledgeBases: React.FC = () => {
           <span className={styles.sortHint}>默认按创建时间排序</span>
         </div>
         <div className={styles.tableWrap}>
-          <Table<KnowledgeBase>
+          <Table<KnowledgeRow>
             columns={columns}
             dataSource={bases}
             rowKey="id"
@@ -399,4 +401,4 @@ const KnowledgeBases: React.FC = () => {
   );
 };
 
-export default KnowledgeBases;
+export default KnowledgeRows;

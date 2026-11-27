@@ -1,5 +1,14 @@
 // 日期工具
 
+// 当前时间（YYYY-MM-DD HH:mm:ss）
+export const formatNow = () => {
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(
+    now.getHours()
+  )}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+};
+
 // 解析后端日期时间字符串（如 "2026-11-10 21:25:14"），解析失败时返回当前时间
 export const parseDateTime = (value?: string) => {
   if (!value) return Date.now();

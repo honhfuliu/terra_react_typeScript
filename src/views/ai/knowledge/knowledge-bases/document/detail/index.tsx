@@ -21,7 +21,8 @@ import {
 } from '@/service/knowledge.ts';
 import { getFileNameFromDisposition } from '@/utils/download.ts';
 import FilePreview from '@/components/FilePreview';
-import { formatFileSize, formatNumber, KNOWLEDGE_BASE_DETAIL_PATH } from '../../data';
+import { KNOWLEDGE_BASE_DETAIL_PATH } from '@/constants';
+import { formatFileSize, formatNumber } from '@/utils/format';
 import styles from './index.module.less';
 
 // 状态颜色：SUCCESS 成功 / PENDING 待处理 / PROCESSING、RETRYING 处理中 / FAILED 失败

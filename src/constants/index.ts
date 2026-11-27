@@ -67,6 +67,13 @@ export const HTTP = {
 // 后端路由数据中根布局节点的 component 标识
 export const LAYOUT_COMPONENT = 'Layout';
 
+// ==================== 知识库路由路径 ====================
+export const KNOWLEDGE_BASE_LIST_PATH = '/ai/knowledge/knowledge-bases';
+export const KNOWLEDGE_BASE_DETAIL_PATH = `${KNOWLEDGE_BASE_LIST_PATH}/detail`;
+
+// 知识库统一使用的向量维度（接口未返回维度时兜底）
+export const VECTOR_DIMENSION = 768;
+
 // ==================== 分页 ====================
 export const PAGINATION = {
   DEFAULT_PAGE_NUM: 1, // 默认页码

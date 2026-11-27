@@ -27,7 +27,9 @@ import {
   KnowledgeDocumentRow,
   uploadDocument,
 } from '@/service/knowledge.ts';
-import { formatFileSize, formatNumber, KNOWLEDGE_BASE_LIST_PATH, KnowledgeBase } from '../data';
+import { KNOWLEDGE_BASE_LIST_PATH } from '@/constants';
+import { formatFileSize, formatNumber } from '@/utils/format';
+import { KnowledgeRow } from '@/service/knowledge.ts';
 import styles from '../index.module.less';
 import { useDict } from '@/hooks/useDict.ts';
 import DictTag from '@/components/DictTag';
@@ -47,7 +49,7 @@ const DOC_STATUS_CLASS_MAP: Record<string, string> = {
 // 文档详情页路径
 const KNOWLEDGE_DOCUMENT_DETAIL_PATH = '/ai/knowledge/knowledge-bases/document/detail';
 
-const KnowledgeBasesDetail: React.FC = () => {
+const KnowledgeRowsDetail: React.FC = () => {
   const statusOptions = useDict(DICT_TYPE.SYS_STATUS); // 状态
   const { message } = App.useApp();
   const navigate = useNavigate();
@@ -60,10 +62,10 @@ const KnowledgeBasesDetail: React.FC = () => {
   // 编辑弹窗
   const [editOpen, setEditOpen] = useState(false);
   // 详情接口数据
-  const [detail, setDetail] = useState<KnowledgeBase | null>(null);
+  const [detail, setDetail] = useState<KnowledgeRow | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   // 详情页内编辑后的最新数据
-  const [updatedBase, setUpdatedBase] = useState<KnowledgeBase | null>(null);
+  const [updatedBase, setUpdatedBase] = useState<KnowledgeRow | null>(null);
   // 文档列表（服务端分页）
   const [docs, setDocs] = useState<KnowledgeDocumentRow[]>([]);
   const [docTotal, setDocTotal] = useState(0);
@@ -534,4 +536,4 @@ const KnowledgeBasesDetail: React.FC = () => {
   );
 };
 
-export default KnowledgeBasesDetail;
+export default KnowledgeRowsDetail;
