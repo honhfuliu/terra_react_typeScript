@@ -305,3 +305,86 @@ export const getChunkPage = async (params: ChunkPageQuery) => {
     throw e;
   }
 };
+
+export type KnowledgeOption = {
+  id: number;
+  name: string;
+  documentCount: number;
+  chunkCount: number;
+  embeddingModelCode: string;
+  status: string;
+};
+// 获取知识库下拉选项
+export const getKnowledgeOptions = async () => {
+  try {
+    return await request.get<KnowledgeOption[]>('/ai/knowledge/options');
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+};
+
+// RAG 响应chunk内容
+export type RagSource = {
+  chunkId: number;
+  documentId: number;
+  chunkIndex: number;
+  content: string;
+  similarity: number;
+};
+
+// RAG 响应结构
+export type RagResponse = {
+  answer: string;
+  sources: RagSource[];
+};
+// 知识库问答配置
+export interface KnowledgeQaConfig {
+  sessionId: number | null;
+  knowledgeId: number | null;
+  modelId: number | null;
+  topK: number;
+  similarityThreshold: number;
+  question: string;
+}
+// 知识库问答
+export const sendRagChatMessage = async (data: KnowledgeQaConfig) => {
+  try {
+    return await request.post<RagResponse>('/ai/rag/chat', data);
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+};
+
+// RAG 会话行（与 /ai/rag/session/page 返回字段一致）
+export type RagSessionRow = {
+  // 会话ID
+  sessionId: number;
+  // 会话标题
+  title: string;
+  // 更新时间
+  updateTime: string;
+};
+
+// RAG 会话分页查询参数
+export type RagSessionPageQuery = {
+  pageNum: number;
+  pageSize: number;
+};
+
+// RAG 会话分页结果
+export type RagSessionPageResult = {
+  total: number;
+  rows: RagSessionRow[];
+};
+
+// 分页查询 RAG 会话列表
+export const getRagSessionPage = async (params: RagSessionPageQuery) => {
+  try {
+    return await request.get<RagSessionPageResult>('/ai/rag/session/page', { params });
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+};

@@ -16,6 +16,34 @@ export const parseDateTime = (value?: string) => {
   return Number.isNaN(time) ? Date.now() : time;
 };
 
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+/**
+ * 格式化会话列表中显示的相对时间：
+ * 1 分钟内 -> 刚刚；1 小时内 -> x 分钟前；今天 -> HH:mm；昨天 -> 昨天；
+ * 一周内 -> 周几；更早 -> M 月 D 日
+ */
+export const formatConversationTime = (timestamp: number) => {
+  const now = new Date();
+  const target = new Date(timestamp);
+  const diff = now.getTime() - timestamp;
+  if (diff < MINUTE) return '刚刚';
+  if (diff < HOUR) return `${Math.floor(diff / MINUTE)} 分钟前`;
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const dayDiff = Math.round(
+    (todayStart - new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime()) /
+      DAY,
+  );
+  if (dayDiff === 0)
+    return `${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}`;
+  if (dayDiff === 1) return '昨天';
+  if (dayDiff < 7) return WEEKDAYS[target.getDay()];
+  return `${target.getMonth() + 1} 月 ${target.getDate()} 日`;
+};
+
 // 将剩余秒数格式化为「x小时x分」
 export const formatTimeout = (seconds: number) => {
   if (!seconds || seconds <= 0) return '已超时';

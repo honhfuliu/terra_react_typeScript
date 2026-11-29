@@ -1,0 +1,136 @@
+.chatInput {
+  --ci-context-bg: #f4f8ff;
+  --ci-context-border: #d9e6ff;
+  --ci-context-text: #4b5b78;
+  --ci-accent: #1677ff;
+  --ci-placeholder: #bfbfbf;
+
+  overflow: hidden;
+  background: var(--container-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(22, 119, 255, 0.06);
+}
+
+.contextBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--ci-context-text);
+  background: var(--ci-context-bg);
+  border-bottom: 1px solid var(--ci-context-border);
+}
+
+.contextIcon {
+  flex: none;
+  font-size: 14px;
+  color: #faad14;
+}
+
+.contextText {
+  white-space: nowrap;
+}
+
+.contextValue {
+  font-weight: 600;
+  color: var(--ci-context-text);
+}
+
+.contextDivider {
+  flex: none;
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: var(--ci-context-border);
+}
+
+.contextArrow {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-color-secondary);
+}
+
+.inputArea {
+  padding: 8px 4px 8px;
+}
+
+.textarea {
+  && {
+    padding: 4px 10px;
+    font-size: 13px;
+    color: var(--text-color);
+    background: transparent;
+    resize: none;
+  }
+
+  &:global(.ant-input::placeholder) {
+    color: var(--ci-placeholder);
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 10px 0;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-color-secondary);
+}
+
+.hintDivider {
+  margin: 0 2px;
+  color: var(--border-color);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attachButton {
+  && {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--text-color-secondary);
+  }
+
+  &:hover {
+    color: var(--ci-accent);
+    background: var(--btn-bg);
+  }
+}
+
+.sendButton {
+  && {
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+}
+
+:global([data-theme='dark']) {
+  .chatInput {
+    --ci-context-bg: rgba(22, 119, 255, 0.1);
+    --ci-context-border: rgba(105, 177, 255, 0.2);
+    --ci-context-text: #a6a6a6;
+    --ci-accent: #69b1ff;
+    --ci-placeholder: #595959;
+  }
+}

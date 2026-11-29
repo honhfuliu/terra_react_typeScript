@@ -1,0 +1,148 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--container-bg);
+  border-radius: inherit;
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 58px;
+  padding: 0 16px;
+  background: var(--container-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sidebarToggleButton {
+  && {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 16px;
+    color: var(--text-color-secondary);
+    background: var(--menu-hover);
+    border-radius: 8px;
+  }
+
+  &:hover {
+    color: var(--btn-color);
+    background: var(--btn-bg);
+  }
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.headerIcon,
+.modelIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: var(--btn-color);
+}
+
+.headerTitle,
+.modelName {
+  font-size: 14px;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.headerTitle {
+  font-weight: 600;
+}
+
+.modelName {
+  font-weight: 500;
+}
+
+.divider {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--border-color);
+}
+
+.headerActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  gap: 8px;
+}
+
+.newChatButton {
+  && {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--btn-color);
+    background: var(--btn-bg);
+    border-color: var(--btn-border);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  &:hover {
+    color: var(--btn-hover-color);
+    background: var(--btn-hover-bg);
+    border-color: var(--btn-hover-color);
+  }
+}
+
+.clearChatButton {
+  && {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color-secondary);
+    background: transparent;
+    border-color: var(--border-color);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  &:hover {
+    color: #ff4d4f;
+    background: rgba(255, 77, 79, 0.06);
+    border-color: #ff7875;
+  }
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.footer {
+  flex: none;
+  padding: 0 14px 14px;
+}

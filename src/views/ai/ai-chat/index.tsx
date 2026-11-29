@@ -18,7 +18,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import clsx from 'clsx';
 import Icon from '@/components/Icon';
 import { PAGINATION } from '@/constants';
-import { parseDateTime } from '@/utils/date';
+import { formatConversationTime, parseDateTime } from '@/utils/date';
 import styles from './index.module.less';
 
 import {
@@ -82,12 +82,6 @@ interface SidebarSession {
 }
 
 // ===== 常量 =====
-// 时间换算常量，供会话列表展示相对时间使用
-const MINUTE = 60 * 1000;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-
 // 空对话引导问题
 const SUGGESTIONS = [
   { icon: 'mdi:code-tags', text: '帮我写一段 Spring AI 接入代码' },
@@ -100,29 +94,6 @@ const SUGGESTIONS = [
 // 生成前端唯一 id：时间戳 + 自增序号，避免同一毫秒内重复
 let idSeed = 0;
 const createId = (prefix: string) => `${prefix}-${Date.now()}-${idSeed++}`;
-
-/**
- * 格式化会话列表中显示的相对时间：
- * 1 分钟内 -> 刚刚；1 小时内 -> x 分钟前；今天 -> HH:mm；昨天 -> 昨天；
- * 一周内 -> 周几；更早 -> M 月 D 日
- */
-const formatConversationTime = (timestamp: number) => {
-  const now = new Date();
-  const target = new Date(timestamp);
-  const diff = now.getTime() - timestamp;
-  if (diff < MINUTE) return '刚刚';
-  if (diff < HOUR) return `${Math.floor(diff / MINUTE)} 分钟前`;
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const dayDiff = Math.round(
-    (todayStart - new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime()) /
-      DAY,
-  );
-  if (dayDiff === 0)
-    return `${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}`;
-  if (dayDiff === 1) return '昨天';
-  if (dayDiff < 7) return WEEKDAYS[target.getDay()];
-  return `${target.getMonth() + 1} 月 ${target.getDate()} 日`;
-};
 
 // 格式化消息气泡下方的时间：只展示时分
 const formatMessageTime = (timestamp: number) => {

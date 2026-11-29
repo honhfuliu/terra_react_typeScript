@@ -1,0 +1,123 @@
+.page {
+  --qa-page-bg: #f7f9ff;
+  --qa-header-icon-bg: #e6f0ff;
+  --qa-accent: #1677ff;
+  --qa-success: #52c41a;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--qa-page-bg);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 60px;
+  padding: 0 16px;
+  background: var(--qa-page-bg);
+}
+
+.headerIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  color: var(--qa-accent);
+  background: var(--qa-header-icon-bg);
+  border-radius: 8px;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--text-color);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-color-secondary);
+}
+
+.headerInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-color-secondary);
+}
+
+.headerInfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.headerInfoLabel {
+  flex: none;
+}
+
+.headerInfoValue {
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--text-color);
+  text-overflow: ellipsis;
+}
+
+.headerInfoStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--qa-success);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px 14px;
+}
+
+.bodyCollapsed {
+  gap: 0;
+}
+
+.mainArea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--container-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+:global([data-theme='dark']) {
+  .page {
+    --qa-page-bg: #141414;
+    --qa-header-icon-bg: rgba(22, 119, 255, 0.18);
+    --qa-accent: #69b1ff;
+    --qa-success: #95de64;
+  }
+}
