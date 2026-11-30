@@ -7,6 +7,7 @@ import { RootState } from '@/store';
 import { useSelector } from 'react-redux';
 import { getSearchableRoutes } from '@/router/helper.ts';
 import { useLocation, useNavigate } from 'react-router-dom';
+import Icon from '@/components/Icon';
 
 const Search: React.FC = () => {
   // 响应式处理
@@ -148,7 +149,9 @@ const Search: React.FC = () => {
                       onMouseEnter={() => setActivePath(menu.path)}
                       onClick={() => handleNavigate(menu.path)}
                     >
-                      <span className={styles.menu_icon}>{menu.icon}</span>
+                      <span className={styles.menu_icon}>
+                        <Icon icon={menu.icon || 'mdi:file-document-outline'} size={16} />
+                      </span>
                       <span className={styles.menu_name}>{menu.title}</span>
                       <span className={styles.menu_path}>{menu.path}</span>
                     </li>

@@ -65,6 +65,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
   const [vectorModels, setVectorModels] = useState<VectorModelOption[]>([]);
   const [modelsLoading, setModelsLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const isEditing = !!record;
 
   // 表单里当前选中的 Embedding 模型
   const embeddingModelId = Form.useWatch('embeddingModel', form);
@@ -146,7 +147,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
         remark: values.remark?.trim() ?? '',
         embeddingModelId: model.id,
         embeddingModelName: model.modelName,
-        embeddingDimension: values.embeddingDimension,
+        embeddingDimension: values.embeddingDimension ?? undefined,
         chunkSize: values.chunkSize,
         chunkOverlap: values.chunkOverlap,
         status: values.enabled ? '1' : '0',
@@ -166,7 +167,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
       embeddingModelId: model.id,
       embeddingModelName: model.modelName,
       providerName: model.providerName,
-      embeddingDimension: values.embeddingDimension,
+      embeddingDimension: values.embeddingDimension ?? undefined,
       chunkSize: values.chunkSize,
       chunkOverlap: values.chunkOverlap,
       status: values.enabled ? '1' : '0',
@@ -247,6 +248,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
             >
               <Select
                 loading={modelsLoading}
+                disabled={isEditing}
                 placeholder="请选择 Embedding 模型"
                 options={vectorModels.map((item) => ({
                   label: `${item.modelName} · ${item.providerName}`,
@@ -281,7 +283,7 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
                       variant="borderless"
                       style={{ width: '100%' }}
                       placeholder={currentModel ? '请选择向量维度' : '请先选择模型'}
-                      disabled={dimensionOptions.length <= 1}
+                      disabled={isEditing || dimensionOptions.length <= 1}
                       options={dimensionOptions.map((dimension) => ({
                         value: dimension,
                         label: `${dimension} 维${
@@ -321,7 +323,13 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
                   name="chunkSize"
                   rules={[{ required: true, message: 'Chunk Size 不能为空!' }]}
                 >
-                  <InputNumber min={100} max={2000} addonAfter="字符" style={{ width: '100%' }} />
+                  <InputNumber
+                    min={100}
+                    max={2000}
+                    disabled={isEditing}
+                    addonAfter="字符"
+                    style={{ width: '100%' }}
+                  />
                 </Form.Item>
               </Col>
               <Col xs={24} md={12}>
@@ -347,7 +355,13 @@ const KnowledgeFormModal: React.FC<KnowledgeFormModalProps> = ({
                     },
                   ]}
                 >
-                  <InputNumber min={0} max={1000} addonAfter="字符" style={{ width: '100%' }} />
+                  <InputNumber
+                    min={0}
+                    max={1000}
+                    disabled={isEditing}
+                    addonAfter="字符"
+                    style={{ width: '100%' }}
+                  />
                 </Form.Item>
               </Col>
             </Row>

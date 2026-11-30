@@ -338,7 +338,7 @@ const KnowledgeRows: React.FC = () => {
           <div className={styles.titleBlock}>
             <span className={styles.panelTitle}>知识库列表</span>
             <span className={styles.panelSubtitle}>
-              共 {total} 个知识库，Embedding 模型与向量维度可在编辑时配置
+              共 {total} 个知识库，Embedding 模型与切片参数仅新建时可配置
             </span>
           </div>
           <div className={styles.headerRight}>
